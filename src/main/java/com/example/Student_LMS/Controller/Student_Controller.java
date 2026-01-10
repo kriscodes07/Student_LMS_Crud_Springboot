@@ -5,6 +5,7 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -26,6 +27,21 @@ public class Student_Controller {
    @GetMapping("/all-students")
     public List<Student_Model> viewstudents(){
         return studentService.getallstudnet();
+    }
+
+
+
+    public String addstudent(@RequestBody Student_Model student_Model){
+        
+        boolean added=studentService.addstudent(student_Model);
+
+        if (added) {
+            
+            return "Successfully added";
+        }
+
+        return "Failed to add";
+
     }
     
 }
