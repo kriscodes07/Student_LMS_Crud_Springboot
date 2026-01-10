@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Details</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2>Student Details</h2>
+
+<div id="studentDetails" class="details-card">
+  Loading...
+</div>
+
+<div class="btn-group">
+  <button onclick="updateStudent()">Update</button>
+  <button onclick="deleteStudent()" class="delete-btn">Delete</button>
+  <button onclick="goBack()">Back</button>
+</div>
+
+<script>
+  // 1. Get ID from URL
+  const params = new URLSearchParams(window.location.search);
+  const studentId = params.get("id");
+
+  // 2. Fetch student details when page loads
+  window.onload = function () {
+    fetchStudentById();
+  };
+
+  function fetchStudentById() {
+    fetch(`http://localhost:8080/student/student-id/${studentId}`)
+      .then(response => response.json())
+      .then(student => {
+        displayStudent(student);
+      })
+      .catch(error => {
+        document.getElementById("studentDetails").innerHTML =
+          "Failed to load student details";
+        console.error(error);
+      });
+  }
+
+  // 3. Display student data
+  function displayStudent(student) {
+    document.getElementById("studentDetails").innerHTML = `
+      <p><b>ID:</b> ${student.Studetnt_id}</p>
+      <p><b>Name:</b> ${student.Student_name}</p>
+      <p><b>Course:</b> ${student.Student_course}</p>
+      <p><b>CGPA:</b> ${student.CGPA}</p>
+    `;
+  }
+
+  // 4. Update student (logic later)
+  function updateStudent() {
+    alert("Update student logic will go here");
+  }
+
+  // 5. Delete student
+  function deleteStudent() {
+    if (!confirm("Are you sure you want to delete this student?")) return;
+
+    fetch(`http://localhost:8080/student/${studentId}`, {
+      method: "DELETE"
+    })
+    .then(() => {
+      alert("Student deleted successfully");
+      window.location.href = "home.html";
+    })
+    .catch(error => {
+      alert("Failed to delete student");
+      console.error(error);
+    });
+  }
+
+  // 6. Go back to home page
+  function goBack() {
+    window.location.href = "home.html";
+  }
+</script>
+
+</body>
+</html>

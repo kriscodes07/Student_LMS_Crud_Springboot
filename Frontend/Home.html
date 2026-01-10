@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<link rel="stylesheet" href="home.css">
+<body>
+
+    <h1>All available students</h1>
+
+    <div id="studentcontainer"></div>
+
+
+    <script>
+
+
+window.onload=function(){
+    fetchstudents();
+    
+}
+
+function fetchstudents(){
+    fetch("http://localhost:8080/student/all-students")
+    .then(response=>response.json())
+    .then(data=>{
+        displaustudents(data);
+    })
+    .catch(error=>{
+        console.error("failed in loading data");
+    })
+}
+
+function displaustudents(student){
+    const constainer=document.getElementById("studentcontainer");
+
+    constainer.innerHTML="";
+
+    student.forEach(st => {
+
+        const card=document.createElement("div");
+        card.className="student-card";
+
+        card.innerHTML=`
+
+        <b>${st.Student_name}</b></br>
+        ID: ${st.Studetnt_id}
+        `;
+
+
+       card.onclick = () => { window.location.href = `details.html?id=${st.Studetnt_id}`;};
+        constainer.appendChild(card);
+        
+    });
+
+
+
+}
+
+
+
+    </script>
+
+
+    
+
+
+
+
+    <script>
+
+    </script>
+</body>
+</html>

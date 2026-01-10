@@ -1,0 +1,30 @@
+body {
+  font-family: Arial, sans-serif;
+}
+
+#studentcontainer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.student-card {
+  border: 1px solid #ccc;
+  padding: 15px;
+  width: 180px;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+    display: flex;
+  flex-direction: column;   /* name above id */
+  justify-content: center;  /* vertical center */
+  align-items: center; 
+  background-color: rgb(96, 229, 218);
+  color: #000000;
+  font-weight: bolder;
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+
+.student-card:hover {
+  background-color: #7efff2;
+}
